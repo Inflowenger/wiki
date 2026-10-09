@@ -40,6 +40,7 @@
 - [The `inflowv1` protocol](book/03-plugins/inflowv1-protocol.md)
 - [Plugin SDK specification](book/03-plugins/plugin-sdk-spec.md)
 - [Jobs and commands](book/03-plugins/jobs-and-commands.md)
+- [Long-running work: the plugin decides its own time](book/03-plugins/long-running-work.md)
 - [Forms: a node with its own UI](book/03-plugins/forms-and-ui.md)
 - [The SDK matrix: Go, Node, Python](book/03-plugins/sdk-matrix.md)
 - [The plugin catalog](book/03-plugins/catalog.md)

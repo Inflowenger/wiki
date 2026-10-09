@@ -61,9 +61,13 @@ answer. A node that cannot decide says so, loudly, and the graph decides what ha
 See [Tag routing](../02-fusion/tag-routing.md#the-exception-port--fail-and-still-route).
 
 **7. Long-running and reconnecting jobs.** How `_registry` carries the previous `jobId`, and
-what it takes for a job that outlived its process to be reconnected.
+what it takes for a job that outlived its process to be reconnected. **Written up in full
+in [Long-running work](long-running-work.md)** — the three budgets that rule out waiting,
+the node's memory, and the *not yet* port.
 
-**8. Idempotency patterns.** Using `_registry.jobId` and `doneAt` for dedup and resume.
+**8. Idempotency patterns.** Using `_registry.jobId` and `doneAt` for dedup and resume —
+including the trap that `doneAt` and `conclusion` describe the *run*, not the work. See
+[Long-running work § The limits](long-running-work.md#the-limits).
 
 ## Source material
 

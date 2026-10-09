@@ -18,7 +18,10 @@ A plugin can do six things no compiled node can:
   mid-execution.
 - **Flow control.** Stream progress, finish a job, route outbound ports, or end the branch.
 - **Long life.** A persistent process holds connections, runs background loops, and surfaces
-  queues, webhooks, hardware or third-party APIs as nodes on a canvas.
+  queues, webhooks, hardware or third-party APIs as nodes on a canvas. It also decides its own
+  relationship to time: an action may do its work now, stream it, or start work that
+  **outlives the flow** and report on it over several runs — see
+  [Long-running work](long-running-work.md).
 - **Independent deployment.** Your process, your cadence, your language, your infrastructure.
 - **Isolation.** Narrowly-scoped NATS credentials — it can only publish and subscribe on
   subjects it owns.
@@ -42,6 +45,7 @@ credentials never live on the graph.
 | [The `inflowv1` protocol](inflowv1-protocol.md) | The wire contract — subjects, handshake, payloads |
 | [Plugin SDK specification](plugin-sdk-spec.md) | What an SDK must implement, in any language |
 | [Jobs and commands](jobs-and-commands.md) | The execution register: progress, context, routing |
+| [Long-running work](long-running-work.md) | Work that outlives the flow run: the node's memory, a *not yet* port, and why asynchrony is not a node type |
 | [Forms: a node with its own UI](forms-and-ui.md) | JSON Forms, `x-inflow-ui`, dependent fields — the renderer's side is [Part IV](../04-frontend/plugin-form-builder.md) |
 | [The SDK matrix](sdk-matrix.md) | Go, Node/TypeScript, Python — wire-identical |
 | [The plugin catalog](catalog.md) | What exists, and how to get listed |
