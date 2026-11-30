@@ -65,7 +65,20 @@ host's own renderer set.
 whether `PluginIntro.Settings` and `RequiredParams` are meant to coexist or are two
 iterations of one idea.
 
+**9. When the dialog is not JSON Forms (code renderers).** Optional `FormBuilder.renderer`
+ships a compiled ES module (Vue, React, vanilla DOM). The schema pair is still required
+— it is the data contract and the fallback. **Compile** in the plugin repo with
+[`npx @inflowenger/ui-compile ./ui`](custom-form-renderers.md#compile-guests--inflowengerui-compile)
+(no inflow-js clone). **Embed** with SDK helpers in all three languages
+(`formkit.MustRendererFS` / `mustRendererFile` / `must_renderer_file`). **Run** in the host via
+FloMorphic + [`@inflowenger/plugin-sandbox`](../04-frontend/plugin-sandbox.md). Book path:
+[Custom form renderers](custom-form-renderers.md). Catalog deep dive:
+[custom form renderers](https://github.com/Inflowenger/plugin-catalog/blob/main/docs/custom-form-renderers.md).
+Sample: [plugin-ui-renderer-sample](https://github.com/Inflowenger/plugin-ui-renderer-sample).
+
 ## Source material
 
 `inflow-plugin-sdk/docs/form-builder.md`, `plugin-catalog/docs/dependent-fields.md`,
-`inflow-js/README.md` and `packages/plugin-form-builder`, `inflow-js/lab/`.
+`plugin-catalog/docs/custom-form-renderers.md`, `book/03-plugins/custom-form-renderers.md`, `inflow-js/README.md`,
+`packages/plugin-form-builder`, `packages/plugin-sandbox`, `packages/ui-compile`,
+`inflow-js/lab/`, [`plugin-ui-renderer-sample`](https://github.com/Inflowenger/plugin-ui-renderer-sample).

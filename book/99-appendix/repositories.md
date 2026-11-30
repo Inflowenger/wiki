@@ -17,6 +17,8 @@
 | Read the plugin wire protocol | `go-plugin-sdk` → `docs/protocol-inflowv1.md` |
 | Design a plugin form with dependent fields | `plugin-catalog` → `docs/dependent-fields.md` |
 | Render a plugin form in your own frontend | `inflow-js` → `packages/plugin-form-builder` |
+| Run a plugin code renderer in your host | `inflow-js` → `packages/plugin-sandbox` |
+| Compile Vue/React plugin drawer UI in your plugin repo | `inflow-js` → `packages/ui-compile` (`npx @inflowenger/ui-compile ./ui`) |
 | Animate a run on your own canvas | `inflow-js` → `packages/flow-trace` |
 | Let your own users define their own processes | this book → [Part IV](../04-frontend/build-a-process-product.md) |
 | Try both frontend packages without a backend | `inflow-js` → `lab/` |

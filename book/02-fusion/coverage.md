@@ -110,6 +110,8 @@ This is the group people assume needs engine support. It does not.
 | Wait N minutes / until a timestamp | **Extrinsic** that stops the branch, + a scheduled resume | authored — FloMorphic's *Continue After* |
 | Wait for human approval | **Extrinsic** that records a task and stops, + resume on answer | authored — FloMorphic's *Human in the Loop* |
 | Wait for an external event | **Extrinsic** that stops, + resume from a webhook | authored |
+| Wait on work that takes hours | **Plugin** that reports state and routes a *not yet* port | process — [long-running work](../03-plugins/long-running-work.md), Class II |
+| Observe work several flows share | **Plugin** action taking the work's name as input | process — [long-running work](../03-plugins/long-running-work.md), Class III |
 | Scheduled / cron trigger | your backend calls `NewProcess` on a tick | outside the graph, deliberately |
 | Timeout on the whole run | `Settings.ExecuteTimeOut` | configuration |
 | Timeout on one request | `Settings.RequestTimeOut` | configuration |
@@ -120,6 +122,13 @@ backend schedules whatever it likes, and later a new process starts at that node
 successors with `Resume: true`. The engine is **not running** during the wait — which is why
 a three-day wait costs nothing.
 See [the backend contract](the-backend-contract.md#resuming-a-run).
+
+**The second reduction.** The two plugin rows above reach the same outcome from the other
+side: the plugin reports where the work has got to, routes a *not yet* port and ends in
+seconds, and anything that re-enters the node — a delay, a tick, a loop edge, a webhook —
+closes the loop. No park handler, no scheduler of its own. Two reductions for one
+requirement, and still no new primitive: the taxonomy is
+[Long-running work](../03-plugins/long-running-work.md).
 
 ## 6. Errors, retries and idempotency
 

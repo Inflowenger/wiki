@@ -23,4 +23,7 @@
 
 ## Next
 
-- [The thesis](the-thesis.md)
+- [The thesis](the-thesis.md) — the argument this book makes.
+- [What Inflowenger claims](claims.md) — the same argument as a reviewable inventory: every
+  claim, what backs it, and what it does not cover. The page to read before telling anyone
+  what this is.

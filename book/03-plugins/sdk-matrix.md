@@ -4,7 +4,7 @@
 
 | Language | Package | Status |
 | --- | --- | --- |
-| **Go** | `Inflowenger/go-plugin-sdk` | **Stable** — the reference `inflowv1` implementation and the mainstream path. Go 1.27+. |
+| **Go** | `Inflowenger/go-plugin-sdk` | **Stable** — reference `inflowv1` implementation. **v0.2.9** adds `FormBuilder.renderer` / `formkit` renderer helpers. Go 1.27+. |
 | **Node.js / TypeScript** | `@inflowenger/node-plugin-sdk` | **Stable** — on npm, Node 18+. Tracks the Go SDK feature-for-feature. |
 | **Python** | `inflowenger-plugin-sdk` | **Beta** — on PyPI, Python 3.11+. The Python port of the Go SDK. |
 
@@ -22,6 +22,16 @@ the shared shape is visible.
 
 **3. What "tracks feature-for-feature" means, and where it does not yet.** An honest
 per-feature table across the three.
+
+| Feature | Go | Node | Python |
+|---------|:--:|:----:|:------:|
+| `FormBuilder` (schema + UI) | yes | yes | yes |
+| `formkit` field builder | yes | yes | yes |
+| `x-inflow-ui` / picker helpers | yes | yes | yes |
+| `FormBuilder.renderer` (code UI) | yes (v0.2.9+) | yes | yes |
+| `go:embed` inline bundles | yes | — (read file at start-up) | — (read file at start-up) |
+| Compile guest UI (`npx @inflowenger/ui-compile ./ui`) | — (author tooling) | — | — |
+| Custom renderer guest docs | [book chapter](custom-form-renderers.md) · [plugin-catalog](https://github.com/Inflowenger/plugin-catalog/blob/main/docs/custom-form-renderers.md) |
 
 **4. Writing an SDK in a fourth language.** `inflowv1` is a plain NATS protocol; the SDK is
 a convenience. → [Plugin SDK specification](plugin-sdk-spec.md) is the conformance list.

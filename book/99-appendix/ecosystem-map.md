@@ -14,6 +14,8 @@
 | **SDK** | `py-plugin-sdk` | Python, on PyPI. Beta. | open |
 | **Frontend** | `inflow-js` → `@inflowenger/flow-trace` | Turns the process event stream into flow movement and completion. No dependencies, no framework. → [Part IV](../04-frontend/flow-trace.md) | open |
 | **Frontend** | `inflow-js` → `@inflowenger/plugin-form-builder` | Renders `x-inflow-ui` and `x-inflow-notif` on top of JSON Forms. Vue 3. → [Part IV](../04-frontend/plugin-form-builder.md) | open |
+| **Frontend** | `inflow-js` → `@inflowenger/plugin-sandbox` | Runs optional `FormBuilder.renderer` guest bundles (Worker / iframe). → [Part IV](../04-frontend/plugin-sandbox.md) | open |
+| **Frontend** | `inflow-js` → `@inflowenger/ui-compile` | npm CLI for plugin authors: `npx @inflowenger/ui-compile ./ui` → embeddable guest `.js`. → [Part III](../03-plugins/custom-form-renderers.md) | open |
 | **Frontend** | `inflow-js` → `lab/` | A playground app driving both packages against a captured run and live-edited schemas. Never published. | open |
 | **Reference** | `inflow-inspector` + `inspector-api` | The low-level developer panel: edit raw primitives, inspect contexts and processes. Built on `inflow-fusion` — the worked example of consuming the SDK. | open |
 | **Product** | `flomorphic-api` | Go 1.27 + Fiber v3, SQLite + `sqlite-vec` via sqlc, the Vue Flow → primitive compiler, `svc.*` handlers. | open |

@@ -1,10 +1,10 @@
 # Part IV — The Frontend Layer
 
-> **Two npm packages, and nothing else.**
+> **Three host npm packages for the drawer, plus author tooling for code renderers.**
 >
 > Part II is Go. Part III is a wire protocol. This part is the browser — and it is
 > deliberately the smallest part of the book, because the frontend's share of the platform
-> is two libraries and a pair of HTTP calls.
+> is a small set of libraries and a pair of HTTP calls.
 
 Everything so far has been about the parts of Inflowenger that run on a server. A backend
 that imports [`inflow-fusion`](../02-fusion/) and answers three questions. A plugin process
@@ -41,6 +41,8 @@ Public packages on npm — no token, no `.npmrc`, nothing to configure.
 | --- | --- | --- |
 | `@inflowenger/flow-trace` | Turns the process event stream into flow movement and completion: where the process is, which edges it took, whether it finished. | **nothing** |
 | `@inflowenger/plugin-form-builder` | Renders Inflow's `x-inflow-ui` / `x-inflow-notif` schema extensions as real form widgets, on top of JSON Forms. | Vue 3, JSON Forms |
+| `@inflowenger/plugin-sandbox` | Runs a plugin-supplied ES module (Vue/React/vanilla) for dialogs JSON Forms cannot describe. Optional `FormBuilder.renderer`. | Vue 3, [Remote DOM](plugin-sandbox.md) |
+| `@inflowenger/ui-compile` | **Plugin authors only** — CLI that bundles `ui/` sources to one `.js` for the sandbox (`npx @inflowenger/ui-compile ./ui`). Not a host dependency. | Node 20+ |
 
 > **`flow-trace` has no dependencies and no framework.** It runs in a browser, in Node, or
 > in a test. If your product is React, Svelte, Angular, a CLI, or has no UI at all, it is
@@ -106,6 +108,7 @@ rather than take it.
 | [Watching a run: `flow-trace`](flow-trace.md) | The tracker, the events it emits, the state it accumulates, and the five rules a consumer gets wrong |
 | [The log taxonomy](log-categories.md) | Every kind, level, source and **category** on the wire — the complete set, and what to draw for each |
 | [Dynamic forms: `plugin-form-builder`](plugin-form-builder.md) | How a node you have never seen gets a working configuration UI, generated from the plugin's own schema |
+| [Sandboxed plugin UI: `plugin-sandbox`](plugin-sandbox.md) | Optional code renderers (Vue/React bundles) and FloMorphic integration |
 | [What a form can say](notifications.md) | `x-inflow-notif` — help, verification results, failures, and the claim protocol |
 | [Building a process product on any frontend](build-a-process-product.md) | The chapter this part exists for: giving your users the ability to define their own processes |
 

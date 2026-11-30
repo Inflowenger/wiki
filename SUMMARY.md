@@ -8,6 +8,7 @@
 
 - [About this book](book/00-preface/index.md)
 - [The thesis: software as a graph over living context](book/00-preface/the-thesis.md)
+- [What Inflowenger claims](book/00-preface/claims.md)
 - [Glossary](book/00-preface/glossary.md)
 
 ## Part I — The Platform
@@ -40,8 +41,9 @@
 - [The `inflowv1` protocol](book/03-plugins/inflowv1-protocol.md)
 - [Plugin SDK specification](book/03-plugins/plugin-sdk-spec.md)
 - [Jobs and commands](book/03-plugins/jobs-and-commands.md)
-- [Long-running work: the plugin decides its own time](book/03-plugins/long-running-work.md)
+- [Long-running work: four kinds of time](book/03-plugins/long-running-work.md)
 - [Forms: a node with its own UI](book/03-plugins/forms-and-ui.md)
+- [Custom form renderers (`ui-compile`)](book/03-plugins/custom-form-renderers.md)
 - [The SDK matrix: Go, Node, Python](book/03-plugins/sdk-matrix.md)
 - [The plugin catalog](book/03-plugins/catalog.md)
 
@@ -51,6 +53,7 @@
 - [Watching a run: `flow-trace`](book/04-frontend/flow-trace.md)
 - [The log taxonomy](book/04-frontend/log-categories.md)
 - [Dynamic forms: `plugin-form-builder`](book/04-frontend/plugin-form-builder.md)
+- [Sandboxed plugin UI: `plugin-sandbox`](book/04-frontend/plugin-sandbox.md)
 - [What a form can say: `x-inflow-notif`](book/04-frontend/notifications.md)
 - [Building a process product on any frontend](book/04-frontend/build-a-process-product.md)
 

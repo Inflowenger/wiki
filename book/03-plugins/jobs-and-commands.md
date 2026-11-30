@@ -22,7 +22,10 @@ Every one is a NATS request on `inflow.cpu.<PLUGIN_ID>.<JOB_ID>.<CMD>`:
 
 **1. Progress, and what the canvas does with it.** `job.Progress(20, Frame{Title, Content})`
 — the `Frame` is what streams into the node on the canvas. Designing useful progress for a
-long job.
+long job: the percent, the words and the cadence are all the plugin author's to choose, and
+the choice has a ceiling behind it. Written up as
+[Long-running work § Class I](long-running-work.md#class-i--in-job-the-plugin-holds-the-job-open)
+— the class of long-running work that needs nothing but this command.
 
 **2. Reading context.** Current scope vs. an explicit JSON path. The `$this` rewrite and why
 it matters inside an iteration.
@@ -62,8 +65,9 @@ See [Tag routing](../02-fusion/tag-routing.md#the-exception-port--fail-and-still
 
 **7. Long-running and reconnecting jobs.** How `_registry` carries the previous `jobId`, and
 what it takes for a job that outlived its process to be reconnected. **Written up in full
-in [Long-running work](long-running-work.md)** — the three budgets that rule out waiting,
-the node's memory, and the *not yet* port.
+in [Long-running work](long-running-work.md)** — the three budgets, the node's memory, the
+*not yet* port, and the four classes of time an action can take: in-job, cross-run,
+cross-flow and ambient.
 
 **8. Idempotency patterns.** Using `_registry.jobId` and `doneAt` for dedup and resume —
 including the trap that `doneAt` and `conclusion` describe the *run*, not the work. See
